@@ -101,6 +101,8 @@ ExecStart=$APP_DIR/.venv/bin/python -m bot
 Restart=always
 RestartSec=5
 Environment=PYTHONUNBUFFERED=1
+# 1 GB RAM server boshqa botlar bilan bo'lishiladi: bot shundan oshsa — systemd o'ldirib, qayta yoqadi
+MemoryMax=200M
 
 [Install]
 WantedBy=multi-user.target

@@ -15,6 +15,15 @@ git pull --ff-only
 echo "==> Kutubxonalar"
 .venv/bin/pip install -r requirements.txt -q
 
+echo "==> Testlar (alohida vaqtinchalik bazada)"
+if ! .venv/bin/python -m tests.test_flow > /tmp/gamebozor-test.log 2>&1; then
+  tail -20 /tmp/gamebozor-test.log
+  echo "❌ Testlar o'tmadi — bot QAYTA ISHGA TUSHIRILMADI (eski versiya ishlashda davom etadi)."
+  echo "   Orqaga qaytarish: git -C $APP_DIR reset --hard HEAD@{1}"
+  exit 1
+fi
+tail -1 /tmp/gamebozor-test.log
+
 echo "==> Qayta ishga tushirish"
 sudo systemctl restart gamebozor
 sleep 5
